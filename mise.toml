@@ -1,0 +1,7 @@
+[tools]
+# This defines how mise handles the 'github:dpuwork/dumb' shorthand
+"github:dpuwork/dumb" = { version = "latest" }
+
+[plugins]
+# Tells mise how to map the binary and the release assets
+dumb = "github:dpuwork/dumb"

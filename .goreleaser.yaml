@@ -1,0 +1,40 @@
+version: 2
+
+project_name: dumb
+
+builds:
+  - id: dumb
+    main: ./.build/main.go
+    binary: dummy
+    goos:
+      - linux
+      - darwin
+    goarch:
+      - amd64
+      - arm64
+    env:
+      - GO111MODULE=on
+
+archives:
+  - id: dumb
+    ids:
+      - dumb
+    formats:
+      - tar.gz
+    name_template: "dumb_{{ .Tag }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - src: dumb
+        dst: bin
+        strip_parent: true
+
+brews:
+  - name: dumb
+    repository:
+      owner: dpuwork
+      name: homebrew-tap
+      token: "{{ .Env.TAP_GITHUB_TOKEN }}"
+    directory: Formula
+    homepage: "https://github.com/dpuwork/dumb"
+    description: "tmux dumb - a layout helper for tmux"
+    install: |
+      bin.install "bin/dumb" => "dumb"
