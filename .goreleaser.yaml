@@ -4,8 +4,8 @@ project_name: dumb
 
 builds:
   - id: dumb
-    main: ./.build/main.go
-    binary: dummy
+    main: ./main.go
+    binary: dumb
     goos:
       - linux
       - darwin
@@ -14,6 +14,8 @@ builds:
       - arm64
     env:
       - GO111MODULE=on
+    ldflags:
+      - -s -w -X main.version=v{{.Version}}
 
 archives:
   - id: dumb
@@ -22,10 +24,6 @@ archives:
     formats:
       - tar.gz
     name_template: "dumb_{{ .Tag }}_{{ .Os }}_{{ .Arch }}"
-    files:
-      - src: dumb
-        dst: bin
-        strip_parent: true
 
 brews:
   - name: dumb
@@ -37,4 +35,4 @@ brews:
     homepage: "https://github.com/dpuwork/dumb"
     description: "tmux dumb - a layout helper for tmux"
     install: |
-      bin.install "bin/dumb" => "dumb"
+      bin.install "dumb"

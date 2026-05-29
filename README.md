@@ -2,7 +2,7 @@
 
 A lightweight, no-nonsense tmux layout manager for terminal-based development.
 
-Instead of building yet another bloated Electron-based coding interface, `dumb` is a simple Bash script that configures your `tmux` session into an efficient, multi-pane development cockpit. It renames your tmux window to the current directory name and splits the window into a highly practical three-pane layout.
+Instead of building yet another bloated Electron-based coding interface, `dumb` is a simple Go CLI tool that configures your `tmux` session into an efficient, multi-pane development cockpit. It renames your tmux window to the current directory name and splits the window into a highly practical three-pane layout.
 
 ## How It Works
 
@@ -60,9 +60,9 @@ mise use -g dumb@latest
    cd dumb
    ```
 
-2. **Make the script executable and copy it to your path:**
+2. **Build and install the binary:**
    ```shell
-   chmod +x dumb
+   go build -o dumb main.go
    sudo cp dumb /usr/local/bin/dumb
    ```
 

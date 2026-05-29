@@ -20,11 +20,6 @@ jobs:
         uses: actions/setup-go@v5
         with:
           go-version: '>=1.20'
-      - name: Create dummy Go module
-        run: |
-          mkdir -p .build
-          echo 'package main; func main() {}' > .build/main.go
-          echo 'module dummy' > .build/go.mod
       - name: Run GoReleaser
         uses: goreleaser/goreleaser-action@v6
         with:
