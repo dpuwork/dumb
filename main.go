@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-var version = "v0.1.6"
+var version = "v0.1.7"
 
 func main() {
 	if len(os.Args) > 1 && (os.Args[1] == "--version" || os.Args[1] == "-v") {
