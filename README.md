@@ -2,7 +2,7 @@
 
 A lightweight, no-nonsense tmux layout manager for terminal-based development.
 
-Instead of building yet another bloated Electron-based coding interface, `dumb` is a simple Go CLI tool that configures your `tmux` session into an efficient, multi-pane development cockpit. It renames your tmux window to the current directory name and splits the window into a highly practical three-pane layout.
+Instead of building yet another bloated Electron-based coding interface, `dumb` is a simple Go CLI tool that configures your `tmux` session into an efficient, multi-pane development cockpit. It renames your tmux window to the current directory name and splits the window into a highly practical four-pane layout.
 
 ## How It Works
 
@@ -17,15 +17,16 @@ When run inside a `tmux` session, `dumb` structures your window like this:
 |                                       |                                       |
 |                                       |                                       |
 +---------------------------------------+---------------------------------------+
-|                                                                               |
-|                            Active Shell (20% height)                          |
-|                                                                               |
+|                                       |                                       |
+|         Shell Pane (Bottom Left)      |        Shell Pane (Bottom Right)      |
+|                                       |                                       |
 +---------------------------------------+---------------------------------------+
 ```
 
 1. **AI Pane (Top-Left):** Runs your terminal-based AI assistant (defaults to `opencode`).
 2. **Diff Pane (Top-Right, 50% width):** Runs your diffing or file-watching tool (defaults to `differ`).
-3. **Shell Pane (Bottom, 20% height):** A standard shell prompt for building, testing, and executing commands.
+3. **Bottom-Left Pane (20% height):** A standard shell prompt for building, testing, and executing commands.
+4. **Bottom-Right Pane (20% height, 50% width):** Another active shell prompt for running background jobs, monitoring, etc.
 
 Focus is automatically placed in the AI Pane so you can start working right away.
 

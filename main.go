@@ -9,7 +9,7 @@ import (
 	"strings"
 )
 
-var version = "v0.1.7"
+var version = "v0.1.8"
 
 func main() {
 	if len(os.Args) > 1 && (os.Args[1] == "--version" || os.Args[1] == "-v") {
@@ -54,9 +54,25 @@ func main() {
 	}
 
 	// Split horizontally (top/bottom) - bottom gets 20% of the screen.
-	cmd = exec.Command("tmux", "split-window", "-v", "-p", "20", "-t", aiPane, "-c", currentDir)
+	cmd = exec.Command("tmux", "split-window", "-v", "-p", "20", "-t", aiPane, "-c", currentDir, "-P", "-F", "#{pane_id}")
+	var outBottom bytes.Buffer
+	cmd.Stdout = &outBottom
+	cmd.Stderr = os.Stderr
 	if err := cmd.Run(); err != nil {
 		fmt.Fprintf(os.Stderr, "Error splitting bottom pane: %v\n", err)
+		os.Exit(1)
+	}
+
+	bottomPane := strings.TrimSpace(outBottom.String())
+	if bottomPane == "" {
+		fmt.Fprintln(os.Stderr, "Error: Failed to obtain bottom pane ID from tmux.")
+		os.Exit(1)
+	}
+
+	// Split the bottom pane vertically (left/right) - right gets 50% of the screen.
+	cmd = exec.Command("tmux", "split-window", "-h", "-p", "50", "-t", bottomPane, "-c", currentDir)
+	if err := cmd.Run(); err != nil {
+		fmt.Fprintf(os.Stderr, "Error splitting bottom pane vertically: %v\n", err)
 		os.Exit(1)
 	}
 
